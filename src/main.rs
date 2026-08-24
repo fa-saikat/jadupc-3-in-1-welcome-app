@@ -219,7 +219,7 @@ impl WelcomeApp {
                     .size_full()
                     .object_fit(ObjectFit::Cover),
             )
-            .child(div().absolute().inset_0().bg(rgba(0x00000066)))
+            // .child(div().absolute().inset_0().bg(rgba(0x00000066)))
     }
 
     fn progress_dots(&self) -> impl IntoElement {
@@ -744,23 +744,31 @@ impl Render for WelcomeApp {
 
 fn main() {
     gpui_platform::application()
-        .with_assets(FsAssets::new())
-        .run(|cx: &mut App| {
-            let bounds = Bounds::centered(None, size(px(1920.0), px(1080.0)), cx);
-            cx.open_window(
-                WindowOptions {
-                    // Launch straight into fullscreen (borderless, covers
-                    // the whole display) — this is meant to run as a
-                    // kiosk-style onboarding screen, not a resizable app
-                    // window.
-                    window_bounds: Some(WindowBounds::Fullscreen(bounds)),
-                    titlebar: None,
-                    ..Default::default()
-                },
-                |_window, cx| cx.new(|_cx| WelcomeApp::new()),
-            )
-            .unwrap();
+    .with_assets(FsAssets::new())
+    .run(|cx: &mut App| {
+        let bounds = Bounds::centered(
+            None,
+            size(px(1280.0), px(720.0)),
+                                      cx,
+        );
 
-            cx.activate(true);
-        });
+        cx.open_window(
+            WindowOptions {
+                window_bounds: Some(WindowBounds::Windowed(bounds)),
+                       titlebar: None,
+                       is_resizable: false,
+                       is_movable: false,
+                       ..Default::default()
+            },
+            |window, cx| {
+                // Force fullscreen after the GPUI window exists.
+                window.toggle_fullscreen();
+
+                cx.new(|_| WelcomeApp::new())
+            },
+        )
+        .unwrap();
+
+        cx.activate(true);
+    });
 }
