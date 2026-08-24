@@ -355,63 +355,69 @@ impl WelcomeApp {
 
     fn render_welcome(&self, cx: &mut Context<Self>) -> impl IntoElement {
         div()
+        .flex()
+        .flex_col()
+        .items_center()
+        .justify_center()
+        .size_full()
+        .gap(r(1.5))
+        .child(
+            div()
             .flex()
             .flex_col()
             .items_center()
-            .justify_center()
-            .size_full()
-            .gap(r(1.5))
+            .gap(r(0.5))
             .child(
-                div()
-                    .flex()
-                    .flex_col()
-                    .items_center()
-                    .gap(r(0.5))
-                    .child(
-                        div()
-                            .text_size(r(1.75))
-                            .font_weight(FontWeight::BOLD)
-                            .text_color(rgb(colors::TEXT_PRIMARY))
-                            .child("Welcome to JaduPC 3-in-1"),
-                    )
-                    .child(
-                        div()
-                            .text_size(r(0.875))
-                            .text_color(rgb(colors::TEXT_SECONDARY))
-                            .child("Pro Edition"),
-                    )
-                    .child(
-                        div()
-                            .flex()
-                            .flex_row()
-                            .gap(r(1.25))
-                            .mt(r(0.25))
-                            .child(self.mode_chip("Computing"))
-                            .child(self.mode_chip("Gaming"))
-                            .child(self.mode_chip("Smart TV")),
-                    )
-                    .child(
-                        div()
-                            .mt(r(0.5))
-                            .text_size(r(0.75))
-                            .text_color(rgb(colors::TEXT_MUTED))
-                            .child("2.7 GHz (4-core) CPU · 8GB DDR4 RAM · 128GB SSD"),
-                    ),
+                img("images/hero.png")
+                .w(r(30.0))
+                .h(r(21.0))
+                .object_fit(ObjectFit::Contain),
             )
             .child(
                 div()
-                    .flex()
-                    .flex_col()
-                    .gap(r(0.5))
-                    .w(r(20.0))
-                    .mt(r(1.0))
-                    .child(self.primary_button("get-started", "Get started", cx, |this, cx| {
-                        this.advance(cx);
-                    }))
-                    .child(self.ghost_button("skip-tour", "Skip tour", cx, |this, cx| {
-                        this.go_to(Slide::Finish, cx);
-                    })),
+                .text_size(r(1.75))
+                .font_weight(FontWeight::BOLD)
+                .text_color(rgb(colors::TEXT_PRIMARY))
+                .child("Welcome to JaduPC 3-in-1"),
             )
+            .child(
+                div()
+                .text_size(r(0.875))
+                .text_color(rgb(colors::TEXT_SECONDARY))
+                .child("Pro Edition"),
+            )
+            .child(
+                div()
+                .flex()
+                .flex_row()
+                .gap(r(1.25))
+                .mt(r(0.25))
+                .child(self.mode_chip("Computing"))
+                .child(self.mode_chip("Gaming"))
+                .child(self.mode_chip("Smart TV")),
+            )
+            .child(
+                div()
+                .mt(r(0.5))
+                .text_size(r(0.75))
+                .text_color(rgb(colors::TEXT_MUTED))
+                .child("2.7 GHz (4-core) CPU · 8GB DDR4 RAM · 128GB SSD"),
+            ),
+        )
+        .child(
+            div()
+            .flex()
+            .flex_col()
+            .gap(r(0.5))
+            .w(r(20.0))
+            .mt(r(1.0))
+            .child(self.primary_button("get-started", "Get started", cx, |this, cx| {
+                this.advance(cx);
+            }))
+            .child(self.ghost_button("skip-tour", "Skip tour", cx, |this, cx| {
+                this.go_to(Slide::Finish, cx);
+            })),
+        )
     }
 
     /// Desktop / Gaming / Smart TV mode slides — deliberately minimal.
