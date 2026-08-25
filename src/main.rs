@@ -457,7 +457,7 @@ impl WelcomeApp {
             .flex()
             .flex_row()
             .items_center()
-            .justify_center()
+            .justify_around()
             .size_full()
             .gap(r(3.0))
             .p(r(3.0))
@@ -467,8 +467,8 @@ impl WelcomeApp {
                     .flex()
                     .flex_col()
                     .items_center()
-                    .w(r(26.0))
-                    .h(r(26.0))
+                    .w(r(50.0))
+                    .h(r(50.0))
                     .rounded(r(0.75))
                     .bg(rgba(0x0000004d))
                     .border_1()
@@ -490,8 +490,8 @@ impl WelcomeApp {
                             .w_full()
                             .child(
                                 img("icons/controller.png")
-                                    .w(r(16.0))
-                                    .h(r(11.0))
+                                    .w(r(48.0))
+                                    .h(r(48.0))
                                     .object_fit(ObjectFit::Contain),
                             ),
                     ),
@@ -625,13 +625,13 @@ impl WelcomeApp {
             .justify_between()
             .w_full()
             .child(
-                div().w(r(5.5)).child(if is_first {
+                div().w(r(7.5)).child(if is_first {
                     div()
                         .id("back-disabled")
                         .flex()
                         .items_center()
                         .justify_center()
-                        .h(r(2.25))
+                        .h(r(3.25))
                         .rounded(r(0.5))
                         .text_size(r(0.8))
                         .text_color(rgb(colors::TEXT_MUTED))
@@ -642,7 +642,7 @@ impl WelcomeApp {
                         .flex()
                         .items_center()
                         .justify_center()
-                        .h(r(2.25))
+                        .h(r(3.25))
                         .rounded(r(0.5))
                         .bg(rgba(0x0000004d))
                         .border_1()
@@ -659,14 +659,14 @@ impl WelcomeApp {
             )
             .child(self.progress_dots())
             .child(
-                div().w(r(5.5)).flex().justify_end().child(if is_last {
+                div().w(r(7.5)).flex().justify_end().child(if is_last {
                     div()
                         .id("done")
                         .flex()
                         .items_center()
                         .justify_center()
-                        .h(r(2.25))
-                        .px(r(0.75))
+                        .h(r(3.25))
+                        .w(r(7.5))
                         .rounded(r(0.5))
                         .bg(rgb(colors::ACCENT))
                         .text_size(r(0.8))
@@ -684,8 +684,8 @@ impl WelcomeApp {
                         .flex()
                         .items_center()
                         .justify_center()
-                        .h(r(2.25))
-                        .px(r(0.75))
+                        .h(r(3.25))
+                        .w(r(7.5))
                         .rounded(r(0.5))
                         .bg(rgba(0x0000004d))
                         .border_1()
