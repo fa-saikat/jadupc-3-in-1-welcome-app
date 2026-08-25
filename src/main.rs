@@ -219,7 +219,7 @@ impl WelcomeApp {
                     .size_full()
                     .object_fit(ObjectFit::Cover),
             )
-            // .child(div().absolute().inset_0().bg(rgba(0x00000066)))
+            .child(div().absolute().inset_0().bg(rgba(0x00000020)))
     }
 
     fn progress_dots(&self) -> impl IntoElement {
@@ -378,7 +378,7 @@ impl WelcomeApp {
                 .text_size(r(1.75))
                 .font_weight(FontWeight::BOLD)
                 .text_color(rgb(colors::TEXT_PRIMARY))
-                .child("Welcome to JaduPC 3-in-1"),
+                .child("Welcome to JaduPc 3-in-1"),
             )
             .child(
                 div()
@@ -386,23 +386,23 @@ impl WelcomeApp {
                 .text_color(rgb(colors::TEXT_SECONDARY))
                 .child("Pro Edition"),
             )
-            .child(
-                div()
-                .flex()
-                .flex_row()
-                .gap(r(1.25))
-                .mt(r(0.25))
-                .child(self.mode_chip("Computing"))
-                .child(self.mode_chip("Gaming"))
-                .child(self.mode_chip("Smart TV")),
-            )
-            .child(
-                div()
-                .mt(r(0.5))
-                .text_size(r(0.75))
-                .text_color(rgb(colors::TEXT_MUTED))
-                .child("2.7 GHz (4-core) CPU · 8GB DDR4 RAM · 128GB SSD"),
-            ),
+            // .child(
+            //     div()
+            //     .flex()
+            //     .flex_row()
+            //     .gap(r(1.25))
+            //     .mt(r(0.25))
+            //     .child(self.mode_chip("Computing"))
+            //     .child(self.mode_chip("Gaming"))
+            //     .child(self.mode_chip("Smart TV")),
+            // )
+            // .child(
+            //     div()
+            //     .mt(r(0.5))
+            //     .text_size(r(0.75))
+            //     .text_color(rgb(colors::TEXT_MUTED))
+            //     .child("2.7 GHz (4-core) CPU · 8GB DDR4 RAM · 128GB SSD"),
+            // ),
         )
         .child(
             div()
