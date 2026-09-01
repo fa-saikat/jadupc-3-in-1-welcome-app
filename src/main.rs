@@ -182,12 +182,59 @@ fn r(rems: f32) -> gpui::Rems {
 // ---------------------------------------------------------------------
 struct WelcomeApp {
     slide: Slide,
+    /// Whether the user has opted to have this welcome app run again on
+    /// the next boot. Always starts `false`: by the time this process is
+    /// running, the mode-selector wrapper script has already consumed
+    /// (deleted) the flag file that triggered this run — see
+    /// `welcome_autostart_flag_path()`. Checking this box writes the flag
+    /// back for one more future boot; leaving it unchecked is what gives
+    /// the "auto-clear" behavior.
+    autostart_checked: bool,
 }
 
 impl WelcomeApp {
     fn new() -> Self {
         Self {
             slide: Slide::Welcome,
+            autostart_checked: false,
+        }
+    }
+
+    /// `~/.config/jadupc/welcome-autostart` — its mere existence tells the
+    /// mode-selector wrapper script to launch this app once on the next
+    /// boot, before handing off to the Python mode selector. The wrapper
+    /// deletes it the moment it's consumed, so this is a one-shot trigger,
+    /// not a standing preference.
+    fn welcome_autostart_flag_path() -> Option<PathBuf> {
+        std::env::var_os("HOME").map(|home| PathBuf::from(home).join(".config/jadupc/welcome-autostart"))
+    }
+
+    /// Persist (or clear) the autostart-next-boot flag to disk and update
+    /// local UI state. Filesystem errors are logged, not surfaced to the
+    /// user — worst case the toggle's on-disk effect silently no-ops and
+    /// next boot behaves as if it were left unchecked.
+    fn set_autostart(&mut self, checked: bool) {
+        self.autostart_checked = checked;
+
+        let Some(path) = Self::welcome_autostart_flag_path() else {
+            eprintln!("welcome-app: HOME not set, cannot persist autostart flag");
+            return;
+        };
+
+        if checked {
+            if let Some(parent) = path.parent() {
+                if let Err(err) = fs::create_dir_all(parent) {
+                    eprintln!("welcome-app: failed to create {}: {err}", parent.display());
+                    return;
+                }
+            }
+            if let Err(err) = fs::write(&path, b"") {
+                eprintln!("welcome-app: failed to write {}: {err}", path.display());
+            }
+        } else if let Err(err) = fs::remove_file(&path) {
+            if err.kind() != std::io::ErrorKind::NotFound {
+                eprintln!("welcome-app: failed to remove {}: {err}", path.display());
+            }
         }
     }
 
@@ -286,6 +333,44 @@ impl WelcomeApp {
         .child(label.into())
         .on_click(cx.listener(move |this, _event, _window, cx| {
             on_click(this, cx);
+        }))
+    }
+
+    /// Small pill-shaped toggle switch, built the same way as the rest of
+    /// this file's controls (plain divs + `.when()`), rather than pulling
+    /// in a component library for one control.
+    fn autostart_toggle(&self, cx: &mut Context<Self>) -> impl IntoElement {
+        let checked = self.autostart_checked;
+
+        div()
+        .id("autostart-toggle")
+        .flex()
+        .flex_row()
+        .items_center()
+        .gap(r(0.5))
+        .cursor_pointer()
+        .child(
+            div()
+            .flex()
+            .items_center()
+            .w(r(1.875))
+            .h(r(1.0625))
+            .p(r(0.125))
+            .rounded_full()
+            .when(checked, |d| d.justify_end().bg(rgb(colors::ACCENT)))
+            .when(!checked, |d| d.justify_start().bg(rgba(0xffffff26)))
+            .child(div().size(r(0.8125)).rounded_full().bg(rgb(0xffffff))),
+        )
+        .child(
+            div()
+            .text_size(r(0.7))
+            .text_color(rgb(colors::TEXT_MUTED))
+            .child("Show this again next boot"),
+        )
+        .on_click(cx.listener(|this, _event, _window, cx| {
+            let new_val = !this.autostart_checked;
+            this.set_autostart(new_val);
+            cx.notify();
         }))
     }
 
@@ -416,7 +501,14 @@ impl WelcomeApp {
             }))
             .child(self.ghost_button("skip-tour", "Skip tour", cx, |this, cx| {
                 this.go_to(Slide::Finish, cx);
-            })),
+            }))
+            .child(
+                div()
+                .flex()
+                .justify_center()
+                .mt(r(0.375))
+                .child(self.autostart_toggle(cx)),
+            ),
         )
     }
 
