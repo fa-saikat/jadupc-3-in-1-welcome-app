@@ -5,6 +5,7 @@ Comment=Welcome tour of JaduPc 3 in 1
 Exec=/usr/local/share/jadupc-welcome-app/jadupc-welcome
 Terminal=false
 Type=Application
+Icon=welcome-app.svg
 Categories=System;Utility;
 StartupWMClass=Welcome
 StartupNotify=false
