@@ -1,0 +1,7 @@
+jadupc-welcome (1.0.0-1) unstable; urgency=low
+
+  * Initial release: six-slide first-boot welcome and onboarding flow
+    (Welcome, Desktop, Gaming, Smart TV, Hotkeys, Finish), autostart
+    toggle, and hand-off to the JaduPC mode selector.
+
+ -- Fahim A Saikat <fahimabrar.saikat@gmail.com>  Mon, 07 Sep 2026 00:00:00 +0000

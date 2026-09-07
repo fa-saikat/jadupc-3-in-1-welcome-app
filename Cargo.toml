@@ -1,6 +1,7 @@
 [package]
 name = "jadupc-welcome"
-version = "0.1.0"
+version = "1.1.0"
+description="First-boot welcome and onboarding app for the JaduPC 3-in-1 gaming system, built with GPUI"
 edition = "2021"
 publish = false
 
@@ -24,3 +25,36 @@ anyhow = "1.0"
 [profile.release]
 opt-level = 3
 lto = true
+
+[package.metadata.deb]
+maintainer = "Fahim A Saikat <fahimabrar.saikat@gmail.com>"
+copyright = "2026, Fahim A Saikat"
+license-file = ["LICENSE", "4"]
+extended-description = "First-boot welcome and onboarding experience for the JaduPC 3-in-1 gaming system. Walks new users through Desktop, Gaming, and Smart TV modes and shows the hotkey used to switch between them, then hands off to the JaduPC mode selector."
+section = "x11"
+priority = "optional"
+depends = "$auto"
+maintainer-scripts = "packaging/DEBIAN"
+changelog = "packaging/changelog"
+assets = [
+    ["target/release/jadupc-welcome", "usr/bin/", "755"],
+    ["packaging/jadupc-welcome.desktop", "usr/share/applications/jadupc-welcome.desktop", "644"],
+    ["assets/images/*", "usr/share/jadupc-welcome/assets/images/", "644"],
+    ["assets/backgrounds/*", "usr/share/jadupc-welcome/assets/backgrounds/", "644"],
+    ["assets/icons/*", "usr/share/jadupc-welcome/assets/icons/", "644"],
+    ["assets/jadupc-welcome.svg", "usr/share/icons/hicolor/256x256/apps/jadupc-welcome.svg", "644"],
+]
+ 
+# Notes:
+# - depends = "$auto" resolves the GPUI/window-system shared-lib deps
+#   (libxkbcommon0 etc.) automatically at build time, same as sysinfo-viewer.
+# - No icon-cache entry: this app doesn't ship an icon of its own (no
+#   `assets/icons/*.svg` app icon referenced anywhere in main.rs), unlike
+#   sysinfo-viewer. If you add one later under
+#   usr/share/icons/hicolor/..., the postinst/postrm gtk-update-icon-cache
+#   calls are already wired up to handle it — see packaging/DEBIAN/.
+# - You'll still need a LICENSE file at the project root (guide §1.2) —
+#   cargo-deb reads it to generate the package's copyright file. None was
+#   provided here so I haven't invented license text for you.
+ 
+

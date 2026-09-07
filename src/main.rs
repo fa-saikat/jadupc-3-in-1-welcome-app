@@ -58,6 +58,7 @@ impl FsAssets {
 
         let candidates = [
             exe_dir.map(|d| d.join("assets")),
+            Some(PathBuf::from("/usr/share/jadupc-welcome")),
             Some(PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("assets")),
             Some(PathBuf::from("assets")),
         ];
@@ -851,7 +852,7 @@ fn main() {
                        titlebar: None,
                        is_resizable: false,
                        is_movable: false,
-                       app_id: Some("Welcome".to_string()),
+                       app_id: Some("jadupc-welcome".to_string()),
                        ..Default::default()
             },
             |window, cx| {

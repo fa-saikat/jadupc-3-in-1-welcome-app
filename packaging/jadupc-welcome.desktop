@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Welcome
+Comment=First-boot welcome and onboarding tour for JaduPC 3-in-1
+Exec=jadupc-welcome
+Terminal=false
+Categories=System;Utility;
+StartupWMClass=jadupc-welcome
+NoDisplay=true
