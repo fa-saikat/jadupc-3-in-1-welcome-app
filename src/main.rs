@@ -58,7 +58,7 @@ impl FsAssets {
 
         let candidates = [
             exe_dir.map(|d| d.join("assets")),
-            Some(PathBuf::from("/usr/share/jadupc-welcome")),
+            Some(PathBuf::from("/usr/share/jadupc-welcome/assets")),
             Some(PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("assets")),
             Some(PathBuf::from("assets")),
         ];

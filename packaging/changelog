@@ -1,3 +1,10 @@
+jadupc-welcome (1.1.0-1) unstable; urgency=low
+
+  * feat: deb packaging
+  * add icon to .desktop
+
+ -- FA Saikat <fahimabrar.saikat@gmail.com>  Mon, 07 Sep 2026 14:49:05 +0600
+
 jadupc-welcome (1.0.0-1) unstable; urgency=low
 
   * Initial release: six-slide first-boot welcome and onboarding flow

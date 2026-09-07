@@ -10,9 +10,9 @@ name = "jadupc-welcome"
 path = "src/main.rs"
 
 [dependencies]
-# gpui is not published on crates.io — it ships as part of the Zed repo,
+# gpui is not published on crates.io, it ships as part of the Zed repo,
 # so it's pulled in directly from git. Platform/windowing code (the
-# Application entry point, Wayland/X11 backends, font loading) now lives
+# Application entry point, Wayland/X11 backends, font loading) lives
 # in the separate `gpui_platform` crate.
 gpui = { git = "https://github.com/zed-industries/zed", branch = "main" }
 gpui_platform = { git = "https://github.com/zed-industries/zed", branch = "main", features = [
@@ -44,17 +44,3 @@ assets = [
     ["assets/icons/*", "usr/share/jadupc-welcome/assets/icons/", "644"],
     ["assets/jadupc-welcome.svg", "usr/share/icons/hicolor/256x256/apps/jadupc-welcome.svg", "644"],
 ]
- 
-# Notes:
-# - depends = "$auto" resolves the GPUI/window-system shared-lib deps
-#   (libxkbcommon0 etc.) automatically at build time, same as sysinfo-viewer.
-# - No icon-cache entry: this app doesn't ship an icon of its own (no
-#   `assets/icons/*.svg` app icon referenced anywhere in main.rs), unlike
-#   sysinfo-viewer. If you add one later under
-#   usr/share/icons/hicolor/..., the postinst/postrm gtk-update-icon-cache
-#   calls are already wired up to handle it — see packaging/DEBIAN/.
-# - You'll still need a LICENSE file at the project root (guide §1.2) —
-#   cargo-deb reads it to generate the package's copyright file. None was
-#   provided here so I haven't invented license text for you.
- 
-
